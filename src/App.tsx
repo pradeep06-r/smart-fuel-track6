@@ -24,8 +24,11 @@ import { INITIAL_DEVICES } from './data/initialDevices';
 import { INITIAL_TRANSACTIONS } from './data/initialTransactions';
 import { VERIFIED_PETROL_STATIONS } from './data/petrolStationsData';
 
-export default function App() {
-  // Navigation
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
+const WS_URL = 'wss://smart-fuel-track06.onrender.com/ws';
+
+export default function App() {  // Navigation
   const [activeSection, setActiveSection] = useState<NavigationSection>('dashboard');
 
   // Entities
@@ -79,8 +82,7 @@ useEffect(() => {
 
   const loadMeasurements = async () => {
     try {
-      const response = await fetch('/api/measurements?limit=500');
-
+      const response = await fetch(`${API_BASE}/api/measurements?limit=500`);
       if (!response.ok) {
         throw new Error(`Failed to load measurements: ${response.status}`);
       }
@@ -156,9 +158,7 @@ useEffect(() => {
 
     const connectWebSocket = () => {
       try {
-        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        const wsUrl = `${protocol}//${window.location.host}/ws`;
-        ws = new WebSocket(wsUrl);
+       ws = new WebSocket(WS_URL);
 
         ws.onopen = () => {
           console.log('[WebSocket] Connected to Smart Fuel Track IoT server at /ws');
@@ -400,7 +400,7 @@ useEffect(() => {
     deviceId: string,
     config: { calibrationFactor?: number; name?: string; gpioPin?: number }
   ) => {
-    const res = await fetch('/api/devices/config', {
+    const res = await fetch(`${API_BASE}/api/devices/config`, {      
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ deviceId, ...config }),
