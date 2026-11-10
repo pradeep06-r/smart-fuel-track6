@@ -8,7 +8,6 @@ coverage/
 !.env.example
 
 # Local measurement history and backups
-data/
-
+/data/
 # AI Studio generated artifacts
 .aistudio/
