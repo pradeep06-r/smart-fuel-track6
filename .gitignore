@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local measurement history and backups
+data/
+
+# AI Studio generated artifacts
+.aistudio/

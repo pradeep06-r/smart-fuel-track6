@@ -1,0 +1,6 @@
+{
+  "name": "SMART FUEL TRACK - IoT Water Flow Monitoring",
+  "description": "Industrial IoT monitoring dashboard for ESP32 and ZJ-S201 water flow sensors. Real-time telemetry, flow-rate tracking, refill history, analytics, and device management.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
